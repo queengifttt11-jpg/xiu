@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>pibedeybubu</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(
+180deg,
+#e9ddff 0%,
+#f2ebff 50%,
+#faf7ff 100%
+);
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+/* PAGE */
+
+.page{
+min-height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 25px;
+text-align:center;
+position:relative;
+animation:fade .5s ease;
+}
+
+.page.active{
+display:flex;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TITLE */
+
+h1{
+font-size:3rem;
+line-height:1.3;
+color:#31384f;
+margin-bottom:20px;
+}
+
+p{
+font-size:1.15rem;
+line-height:1.9;
+color:#555;
+max-width:650px;
+}
+
+/* BUTTON */
+
+button{
+margin-top:30px;
+padding:14px 35px;
+border:none;
+border-radius:50px;
+background:#31384f;
+color:white;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+box-shadow:
+0 8px 20px rgba(0,0,0,.12);
+}
+
+button:hover{
+transform:translateY(-3px);
+}
+
+/* GIF */
+
+.gif{
+width:260px;
+max-width:80%;
+margin-bottom:25px;
+}
+
+/* PHOTO */
+
+.photo{
+width:360px;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:
+0 10px 20px rgba(0,0,0,.12);
+margin-bottom:25px;
+}
+
+/* GALLERY */
+
+.gallery{
+display:flex;
+gap:15px;
+overflow-x:auto;
+padding:15px;
+scroll-snap-type:x mandatory;
+width:100%;
+justify-content:center;
+}
+
+.gallery::-webkit-scrollbar{
+display:none;
+}
+
+.gallery img{
+width:360px;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+scroll-snap-align:center;
+flex-shrink:0;
+box-shadow:
+0 10px 20px rgba(0,0,0,.12);
+}
+
+/* FLOATING EMOJI */
+
+.floating{
+position:fixed;
+top:-50px;
+font-size:25px;
+pointer-events:none;
+z-index:999;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+0%{
+transform:
+translateY(-100px)
+translateX(0px)
+rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+50%{
+transform:
+translateY(50vh)
+translateX(30px)
+rotate(180deg);
+}
+
+100%{
+transform:
+translateY(110vh)
+translateX(-30px)
+rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* PAGE 8 */
+
+#page8{
+justify-content:flex-start;
+padding-top:60px;
+overflow-y:auto;
+}
+
+.birthday-letter{
+width:100%;
+max-width:800px;
+}
+
+.final-title{
+font-size:2.2rem;
+line-height:1.4;
+color:#31384f;
+margin-bottom:35px;
+font-weight:700;
+}
+
+.letter-content{
+border-left:4px solid #888;
+padding-left:20px;
+margin-top:20px;
+}
+
+#typing-text{
+text-align:left;
+white-space:pre-line;
+font-size:1.2rem;
+line-height:2;
+color:#555;
+font-weight:500;
+}
+
+.cursor{
+display:inline-block;
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.page{
+padding:35px 20px;
+}
+
+h1{
+font-size:2rem;
+}
+
+p{
+font-size:1rem;
+line-height:1.8;
+}
+
+button{
+font-size:15px;
+padding:12px 28px;
+}
+
+.gif{
+width:180px;
+}
+
+@media(max-width:768px){
+
+.photo{
+width:280px;
+height:170px;
+object-fit:cover;
+}
+
+}
+
+.gallery{
+gap:10px;
+}
+
+.gallery img{
+width:280px;
+height:170px;
+object-fit:cover;
+}
+
+.final-title{
+font-size:1.6rem;
+}
+
+.letter-content{
+padding-left:15px;
+}
+
+#typing-text{
+font-size:1rem;
+line-height:1.9;
+}
+
+}
+
+/* SMALL PHONE */
+
+@media(max-width:390px){
+
+h1{
+font-size:1.7rem;
+}
+
+button{
+font-size:14px;
+padding:10px 24px;
+}
+
+.final-title{
+font-size:1.4rem;
+}
+
+#typing-text{
+font-size:.95rem;
+}
+
+}
+
+#loading-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(
+180deg,
+#e9ddff 0%,
+#f2ebff 50%,
+#faf7ff 100%
+);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.loading-card{
+text-align:center;
+padding:30px;
+}
+
+.loading-gif{
+width:180px;
+margin-bottom:20px;
+}
+
+.loading-card h2{
+color:#31384f;
+margin-bottom:15px;
+}
+
+.loading-card p{
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="bgMusic" loop>
+<source src="birthday.mp3" type="audio/mp3">
+</audio>
+
+<div id="loading-screen">
+
+    <div class="loading-card">
+
+        <img src="icon.gif" class="loading-gif">
+
+        <p>
+            something special is waiting for you...
+        </p>
+
+        <button onclick="startWebsite()">
+            open >
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+<img class="gif" src="icon1.gif">
+
+<h1>
+HAPPYY BIRTHDAYY <br>
+GANTENGG CINTAAA!!!<br>
+૮(˶ᵔ ᵕ ᵔ˶)ა
+
+</h1>
+
+<p>
+there's more waiting....
+click to find out ✨
+</p>
+
+<button onclick="nextPage(2)">
+next &lt;3
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<img class="gif" src="icon2.gif">
+
+<p>
+cinta udah berusaha lebih baik untuk setiap taunnya ya. 
+</p>
+<p>
+cintaku keren cekalii, happy birthday
+</p>
+
+<button onclick="nextPage(3)">
+next &lt;3
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<img class="gif" src="icon3.gif">
+
+<p>
+makin tambah umur makin ganteng aja nii cowokuu
+</p>
+
+<button onclick="nextPage(4)">
+&lt;3
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+<img class="gif" src="icon4.gif">
+
+<p>
+okee ini terakhir yaa gantengkuu, 
+aku buatin sesuatu untuk birthday nya sayang di baca pelan pelan aja ya cintakuu
+</p>
+
+<button onclick="nextPage(5)">
+♡
+</button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+
+<img class="gif" src="icon5.gif">
+
+<p>
+makasi yaa udah hadir di hidup aku.
+makasii udah sabar sama sifat aku, udah nemenin aku, dengerin aku, dengerin semua cerita-cerita aku, dan selalu ada di saat aku butuh. 
+mungkin aku ga selalu bilang, tapi aku bener-bener bersyukur punya kamu.
+</p>
+
+<button onclick="nextPage(6)">
+ &lt;3
+</button>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+
+<p>
+<strong>
+aku cuma mau kamu tau.....
+</strong>
+<br></br>
+kalau suatu hari kamu ngerasa cape sama dunia, ngerasa gagal, atau ngerasa sendirian, inget yaa..
+ada aku yang bakal selalu dukung kamu dan percaya sama kamu, bahkan di saat kamu lagi ga percaya sama diri sendiri.
+</p>
+
+<button onclick="nextPage(7)">
+♡
+</button>
+
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+
+<p>
+<strong>
+aku ga minta kamu jadi orang yang sempurna..
+</strong>
+<br><br>
+aku cuma pengen kamu selalu sehat, dan selalu punya alasan buat tersenyum. 
+karena lihat kamu bahagia, itu juga bikin aku ikut bahagia.
+</p>
+
+<button onclick="nextPage(8)">
+♡
+</button>
+
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="page8">
+
+    <div class="birthday-letter">
+
+        <h1 class="final-title">
+            🎀 HAPPYY <br>
+            BIRTHDAYY CINTAKU <br>
+            ₍˶ᵔ ᵕ ᵔ˶₎♡
+        </h1>
+
+        <div class="letter-content">
+
+            <p id="typing-text"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const birthdayMessage = `Happy birthday, ma cemboyyyy 19/12! ❤️ 
+
+I hope your special day is filled with happiness, love, and beautiful memories. 
+
+May all your dreams come true, and may life always be kind to you. 
+
+Thank you for being part of my life. 
+
+I hope I get to celebrate many more birthdays by your side. 
+
+I love you endlessly.Another year of you, and another year of being grateful that you exist. 
+
+If I could make one birthday wish for you, it would be for you to see yourself through my eyes, so you would know just how precious and special you are to me. 
+
+I hope it’s always you and me. I’ll always be here, cheering for you, supporting you, and reminding you how amazing you are. 
+
+I don’t know what the future holds for us, but I sincerely hope that I get to be part of all your tomorrows. 
+
+I want to see you achieve your dreams, celebrate your victories, and hold your hand through the difficult days. As you grow another year older, I hope you also grow happier, stronger, and more confident in yourself. 
+
+Happy birthday, my love. If there’s one thing I wish for us, it’s to never stop choosing each other.One lifetime may never be enough to love you, but I’ll spend every day trying.I love you always bubu !`;
+
+let typingStarted = false;
+
+function startTyping(){
+
+    if(typingStarted) return;
+
+    typingStarted = true;
+
+    const target =
+    document.getElementById("typing-text");
+
+    let i = 0;
+
+    function type(){
+
+        if(i < birthdayMessage.length){
+
+            target.innerHTML =
+            birthdayMessage.substring(0,i+1) +
+            '<span class="cursor">|</span>';
+
+            i++;
+
+            setTimeout(type,40);
+
+        }else{
+
+            target.innerHTML =
+            birthdayMessage;
+
+        }
+
+    }
+
+    type();
+
+}
+
+function nextPage(page){
+
+    document.querySelectorAll('.page')
+    .forEach(p=>p.classList.remove('active'));
+
+    document
+    .getElementById('page'+page)
+    .classList.add('active');
+
+    document
+    .getElementById("bgMusic")
+    .play();
+
+    if(page === 8){
+
+        setTimeout(()=>{
+            startTyping();
+        },500);
+
+    }
+
+}
+
+function createEmoji(){
+
+const emojis = ["💗","🤍"];
+
+const emoji = document.createElement("div");
+
+emoji.classList.add("floating");
+
+emoji.innerHTML =
+emojis[Math.floor(Math.random()*emojis.length)];
+
+emoji.style.left =
+Math.random()*100 + "vw";
+
+emoji.style.fontSize =
+(Math.random()*15 + 20) + "px";
+
+emoji.style.animationDuration =
+(Math.random()*4 + 6) + "s";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{
+emoji.remove();
+},10000);
+
+}
+
+setInterval(createEmoji,300);
+
+function startWebsite(){
+
+const music =
+document.getElementById("bgMusic");
+
+music.play();
+
+document
+.getElementById("loading-screen")
+.style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
